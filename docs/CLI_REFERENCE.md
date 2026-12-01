@@ -56,11 +56,17 @@ export TYPESAFE_API_KEY=<your TypeSafe API key>   # current shell only
 forgeloop doctor
 ```
 
-To opt out, `.forgeloop/config.json` needs the whole `decisionEngine` block;
-every field is required, and the other values must stay as shown:
+To opt out, write `.forgeloop/config.json`. `forgeloop init` does not create
+this file, and a partial file is rejected: every field below is required, and
+the `decisionEngine` values other than `required` must stay as shown. If the
+file already exists, keep its other fields and add `executionProfile` and the
+`decisionEngine` block.
 
 ```json
 {
+  "schemaVersion": 1,
+  "protocolVersion": 1,
+  "complianceMode": "standard",
   "executionProfile": "full",
   "decisionEngine": {
     "required": false,
@@ -74,8 +80,8 @@ every field is required, and the other values must stay as shown:
 }
 ```
 
-Keep the file's other fields (`schemaVersion`, `protocolVersion`,
-`complianceMode` and the rest) as they are.
+`forgeloop decision-status --json` then reports `"required": false` and, with
+no key set, `"status": "skipped"`.
 
 In GitHub Actions, store it as a repository secret and pass it to the steps
 that run lifecycle commands:
