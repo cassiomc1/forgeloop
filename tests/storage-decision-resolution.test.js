@@ -16,6 +16,8 @@ import { withOperationalStore } from "../src/storage/unit-of-work.js";
 import { getOperationalStore } from "../src/storage/operational-context.js";
 import { runContextPlan } from "../src/commands/context-plan.js";
 import { executeForgeLoopCommand } from "../src/integration.js";
+import { createConfig, readConfig, writeConfig } from "../src/core/config.js";
+import { decisionPolicyFingerprint } from "../src/core/decision/policy.js";
 
 async function record(f, decisionKind, questionSetId, decisionId) {
   return recordSemanticDecision({ ...f, decisionId, provider: testSemanticProvider,
@@ -134,6 +136,44 @@ for (const operation of ["record API", "context-plan"]) {
       await run(testSemanticProvider);
       assert.equal(writer.prepare("SELECT COUNT(*) AS count FROM task_artifacts WHERE task_id = ? AND kind = 'decision'").get(f.taskId).count, before + 1);
     } finally { writer?.close(); await removeTempTree(f.target); }
+  });
+}
+
+for (const policyChange of [{ required: false }, { requestTimeoutMs: 8500 }]) {
+  test(`native record API cache uses configured policy after ${Object.keys(policyChange)[0]} changes`, async () => {
+    const f = await buildCanonicalDiagnosisProject();
+    try {
+      await writeConfig(f.target, createConfig(), f.packageRoot);
+      let providerCalls = 0;
+      const provider = { ...testSemanticProvider, async evaluate(request) {
+        providerCalls++;
+        return testSemanticProvider.evaluate(request);
+      } };
+      const options = { ...f, provider,
+        request: { decisionKind: "MODEL_ROUTE", questionSetId: "model-route-v1", state: {} } };
+      const original = await recordSemanticDecision(options);
+      const cached = await recordSemanticDecision(options);
+      assert.equal(cached.cached, true);
+      assert.deepEqual(cached.artifact, original.artifact);
+      assert.equal(providerCalls, 1);
+
+      const config = await readConfig(f.target, f.packageRoot);
+      const updatedConfig = createConfig({ ...config, decisionEngine: { ...config.decisionEngine, ...policyChange } });
+      await writeConfig(f.target, updatedConfig, f.packageRoot);
+      const staleRequest = { ...options, request: { ...options.request, policyFingerprint: original.artifact.policyFingerprint } };
+      const refreshed = await recordSemanticDecision(staleRequest);
+      assert.equal(providerCalls, 2);
+      assert.notEqual(refreshed.cached, true);
+      assert.notEqual(refreshed.artifact.decisionId, original.artifact.decisionId);
+      assert.equal(refreshed.artifact.policyFingerprint, decisionPolicyFingerprint(updatedConfig.decisionEngine));
+      assert.notEqual(refreshed.artifact.policyFingerprint, original.artifact.policyFingerprint);
+      assert.equal(refreshed.supersededEvent.details.decisionId, original.artifact.decisionId);
+
+      const current = await recordSemanticDecision(staleRequest);
+      assert.equal(current.cached, true);
+      assert.deepEqual(current.artifact, refreshed.artifact);
+      assert.equal(providerCalls, 2);
+    } finally { await removeTempTree(f.target); }
   });
 }
 

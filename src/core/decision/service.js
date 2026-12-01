@@ -93,7 +93,6 @@ async function readCachedSemanticDecision({ policy, decisionId, target, taskId, 
       policyFingerprint: decisionPolicyFingerprint(policy),
       model: PINNED_JEV_MODEL,
       ...(request?.candidateSetFingerprint !== undefined ? { candidateSetFingerprint: request.candidateSetFingerprint } : {}),
-      ...(request?.policyFingerprint !== undefined ? { policyFingerprint: request.policyFingerprint } : {}),
     },
   });
 }
