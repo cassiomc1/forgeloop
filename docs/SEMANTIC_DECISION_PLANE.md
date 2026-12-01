@@ -70,7 +70,9 @@ Offline inspection, recovery, and deterministic completion validation remain
 usable without a live Jev request.
 
 A project can opt out with `decisionEngine.required: false` in
-`.forgeloop/config.json`; the default stays `true`. With the opt-out and no
+`.forgeloop/config.json` (the full block is shown in
+[`CLI_REFERENCE.md`](./CLI_REFERENCE.md#environment-the-typesafe-api-key));
+the default stays `true`. With the opt-out and no
 `TYPESAFE_API_KEY`, `contract-create`, `route` and `context-plan` skip the
 decision and use the deterministic route, profile floor and context order, and
 `model-route` / `semantic-plan` fall back only when no decision of that kind was

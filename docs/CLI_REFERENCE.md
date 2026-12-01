@@ -37,8 +37,9 @@ evidence and completion (see
   `semantic-plan`. Without it they stop with `E_DECISION_ENGINE_AUTH_REQUIRED`
   (a rejected key gives `E_DECISION_ENGINE_AUTH_INVALID`). `doctor` reports
   whether it is set, and `decision-status --health` checks it live.
-- **Optional per project:** set `"required": false` in the `decisionEngine`
-  block of `.forgeloop/config.json` to run without a key. Then `contract-create`,
+- **Optional per project:** add a `decisionEngine` block with
+  `"required": false` to `.forgeloop/config.json` (example below) to run
+  without a key. Then `contract-create`,
   `route` and `context-plan` skip Jev and use their deterministic results, and
   `model-route` and `semantic-plan` use the deterministic projection when no
   decision was ever recorded (a stale decision still fails). With a key set,
@@ -54,6 +55,27 @@ evidence and completion (see
 export TYPESAFE_API_KEY=<your TypeSafe API key>   # current shell only
 forgeloop doctor
 ```
+
+To opt out, `.forgeloop/config.json` needs the whole `decisionEngine` block;
+every field is required, and the other values must stay as shown:
+
+```json
+{
+  "executionProfile": "full",
+  "decisionEngine": {
+    "required": false,
+    "provider": "typesafe-jev",
+    "model": "jev-1.13.0",
+    "policyVersion": 1,
+    "requestTimeoutMs": 8000,
+    "maxRetries": 1,
+    "cache": true
+  }
+}
+```
+
+Keep the file's other fields (`schemaVersion`, `protocolVersion`,
+`complianceMode` and the rest) as they are.
 
 In GitHub Actions, store it as a repository secret and pass it to the steps
 that run lifecycle commands:

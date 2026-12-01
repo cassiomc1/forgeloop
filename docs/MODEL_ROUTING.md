@@ -34,4 +34,6 @@ recommendation materially affects routing without becoming lifecycle authority.
 The live Jev provider is not an authority substitute. Semantic-required
 model-routing operations consume a fresh persisted `MODEL_ROUTE` decision and
 fail closed when it is unavailable or stale; offline inspection may still
-project deterministic policy without making a network request.
+project deterministic policy without making a network request. A project that
+sets `decisionEngine.required: false` gets the deterministic projection when no
+`MODEL_ROUTE` decision was ever recorded; a stale one still fails.

@@ -116,7 +116,7 @@ forgeloop search "example"
 ### 60-second demonstration
 
 In a disposable directory, initialize the kit and create an isolated task.
-Semantic checkpoints require a host-configured `TYPESAFE_API_KEY`; ForgeLoop never persists it.
+Semantic checkpoints use a host-configured `TYPESAFE_API_KEY` by default; ForgeLoop never persists it. A project can opt out and run deterministically without it ([details](./docs/CLI_REFERENCE.md#environment-the-typesafe-api-key)).
 
 ```bash
 npx @cassiomc1/forgeloop init

@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.6.0 - 2026-12-01
 
+- Release: `benchmarks/storage-sqlite/stable-2.6.0-writer-review.json.gz` binds the
+  2.6.0 source with a delta review against 2.5.0.
 - Decision engine: TypeSafe Jev can be made optional per project with
   `decisionEngine.required: false`. Without a key, `contract-create`, `route`
   and `context-plan` then use deterministic results instead of failing with
   `E_DECISION_ENGINE_AUTH_REQUIRED`. The default stays required and fail-closed.
+  README, `GETTING_STARTED.md`, `CLI_REFERENCE.md` (with the full config
+  block), `MODEL_ROUTING.md` and `THREAT_MODEL.md` describe the opt-out.
 - Documentation: `docs/CLI_REFERENCE.md` and `docs/GETTING_STARTED.md` explain
   `TYPESAFE_API_KEY`: where to get it, which commands need it, how to set it
   locally and in CI, and that evidence verification does not.
