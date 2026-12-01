@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Development dependencies: update the root and MCP `cross-spawn` locks from
+  7.0.6 to compatible 7.1.2 to address GHSA-ghv9-86vm-4v8m. Runtime dependencies
+  and package versions are unchanged; the moderate development-only `glob`
+  advisory remains unresolved.
+- Testing: remove redundant 500 ms deadlines from the Unicode-path MCP
+  normalization fixture and use the existing provider and central runner
+  bounds. Path assertions and dedicated timeout-termination coverage are
+  unchanged.
+
 ## 2.6.1 - 2026-12-01
 
 - Decision engine: cached semantic decisions use the configured policy's
