@@ -67,12 +67,17 @@ start the task, in the local `.forgeloop/config.json`:
 {
   "schemaVersion": 1,
   "protocolVersion": 1,
+  "complianceMode": "standard",
   "attestation": {
     "mode": "required",
     "revisionProvider": "git",
     "requireCompleteCoverage": true,
     "coverage": { "exclude": [] },
-    "signing": { "provider": "none", "required": false }
+    "signing": {
+      "provider": "none",
+      "required": false,
+      "policy": { "identities": [], "requireTransparencyLog": true }
+    }
   }
 }
 ```
