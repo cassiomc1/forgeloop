@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "docs-attestation-example",
+  "forgeloopVersion": "2.6.0",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:docs-attestation-example\",\n      \"digest\": {\n        \"sha256\": \"2512acb6be4c5e16ba1db9dbe2d70f56777826f1ae3872f0e4c4bb8d003cd3ed\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"docs-attestation-example\",\n      \"verificationCycle\": 1\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"fb33d8a7a6a569cb143ee352706e23e2c7739c43716423e34fe2aa0245f58a7b\",\n      \"contentDigest\": \"2512acb6be4c5e16ba1db9dbe2d70f56777826f1ae3872f0e4c4bb8d003cd3ed\",\n      \"coveredPaths\": [\n        \"docs/EVIDENCE_BUNDLES.md\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"8b731ade49d624542c661ef5af127c5691f6a22f92a1ca874765b52240b34e75\",\n      \"routeFingerprint\": \"10b8cd621fab32a4eed8edfb668f215a4670da7e9d4a565ebda7dcacb8eaebc1\",\n      \"stateFingerprint\": \"0704d3aef8c580672f4b88fd5c5698468459c1a89fff76d1b3b64282f8453d91\",\n      \"receiptFingerprint\": \"9b5e65cae181008d2d6cc8dbf49055c956b78c7f3bd5a0df9ca1d31dfa6b0db1\",\n      \"ledgerSeq\": 37,\n      \"ledgerHash\": \"2ba461c69d67b219327c9b212bf9e8cca619ee28fc1de0e8d295df3fa79023b7\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"copy-paste-works\",\n          \"requirement\": \"copy-paste-works\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"6bfbca0dbfdc0a1b7557cc625a5c09e48af4bed4ce920985f2642b49a6b8f2bd\"\n        },\n        {\n          \"id\": \"docs-check\",\n          \"requirement\": \"docs-check\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"90feade86f0fe5eeb934e3ec3eefe02bc9660d41d14310d2c80be18ca5254976\"\n        },\n        {\n          \"id\": \"example-valid\",\n          \"requirement\": \"example-valid\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"6bfbca0dbfdc0a1b7557cc625a5c09e48af4bed4ce920985f2642b49a6b8f2bd\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "docs-attestation-example",
+    "verificationCycle": 1,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "b94dac074dbcf05a409448c2f8b63d6c1820956c",
+      "observedRevision": "b94dac074dbcf05a409448c2f8b63d6c1820956c",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "claude/docs-attestation-example",
+        "head": "b94dac074dbcf05a409448c2f8b63d6c1820956c"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "8b731ade49d624542c661ef5af127c5691f6a22f92a1ca874765b52240b34e75",
+      "routeFingerprint": "10b8cd621fab32a4eed8edfb668f215a4670da7e9d4a565ebda7dcacb8eaebc1",
+      "stateFingerprint": "0704d3aef8c580672f4b88fd5c5698468459c1a89fff76d1b3b64282f8453d91",
+      "receiptFingerprint": "9b5e65cae181008d2d6cc8dbf49055c956b78c7f3bd5a0df9ca1d31dfa6b0db1",
+      "ledgerSeq": 37,
+      "ledgerHash": "2ba461c69d67b219327c9b212bf9e8cca619ee28fc1de0e8d295df3fa79023b7"
+    },
+    "entries": [
+      {
+        "path": "docs/EVIDENCE_BUNDLES.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "a1fe4e2e80efc7ad3ae957fec964fc5d57fd3251124ac7f86eda602d56705b3a",
+        "providerContentId": "a426cdfb94b787f4f8796077cb780151f0d3d0f2",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "2512acb6be4c5e16ba1db9dbe2d70f56777826f1ae3872f0e4c4bb8d003cd3ed"
+  },
+  "manifestFingerprint": "fb33d8a7a6a569cb143ee352706e23e2c7739c43716423e34fe2aa0245f58a7b",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Make the attestation config example in docs/EVIDENCE_BUNDLES.md a valid .forgeloop/config.json; the CLI rejects it today.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "copy-paste-works",
+        "requirement": "copy-paste-works",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "docs-check",
+        "requirement": "docs-check",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "example-valid",
+        "requirement": "example-valid",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T17:40:49.670Z",
+    "completedAt": "2026-12-01T17:49:53.064Z",
+    "durationMs": 543394,
+    "phaseDurationsMs": {
+      "planning": 75624,
+      "executing": 180468,
+      "verifying": 274812,
+      "reviewing": 12490
+    },
+    "verificationCycles": 1,
+    "diagnoses": 0,
+    "checksPassed": 3,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "0c5d806a6b3e66e2b695627020c30e44e226afdb46b5c63611dc4f12eb02c63b"
+}
