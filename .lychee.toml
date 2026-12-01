@@ -35,6 +35,9 @@ exclude = [
   # Ansible Molecule documentation rate-limits shared CI runners.
   # Keep the official references visible while checking other Ansible URLs normally.
   '^https://docs\.ansible\.com/projects/molecule(?:/.*)?$',
+  # HyperFrames moved to a Let's Encrypt YE2 chain that the bundled lychee roots
+  # do not trust yet (browsers and OpenSSL accept it); keep the references visible.
+  '^https://hyperframes\.heygen\.com(?:/.*)?$',
   # Testcontainers blocks automated checks on shared CI runners.
   '^https://(?:www\.)?testcontainers\.com(?:/.*)?$',
   # The official OWASP OAuth2 cheat sheet intermittently returns 503 to shared CI runners.

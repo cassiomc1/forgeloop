@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "lychee-hyperframes",
+  "forgeloopVersion": "2.6.0",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:lychee-hyperframes\",\n      \"digest\": {\n        \"sha256\": \"2ddb07af6f7c0e93bc31f2325bbd5366b75932133ca14343178e00a3937dbc09\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"lychee-hyperframes\",\n      \"verificationCycle\": 1\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"e40087b1204c567e821f48c5bbecb8b526b32c8ee2dc0df297aae4969ff1025d\",\n      \"contentDigest\": \"2ddb07af6f7c0e93bc31f2325bbd5366b75932133ca14343178e00a3937dbc09\",\n      \"coveredPaths\": [\n        \".lychee.toml\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"e834ca21a739e7c862e5a94f5b4f41634438810506816c3f8057fb3481721a90\",\n      \"routeFingerprint\": \"30e7dc48839647467ec22c013318eb18f56a86f74b1f2f728b750c3c9dfc7e0a\",\n      \"stateFingerprint\": \"af9fb0cd86978379a19dd8c493d8bd33db30f7725605f9e991d5708d8e236a27\",\n      \"receiptFingerprint\": \"81fb732b1a0e9a87a21567e8cf9fe01847552f5e950dadba5ddf5f90242a8f96\",\n      \"ledgerSeq\": 42,\n      \"ledgerHash\": \"5870182aff8e936a381859d3444fff8c1d9ae888f5677af25a191478fb339c3c\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"links-pass\",\n          \"requirement\": \"links-pass\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"59ea7d509c6d2c79a49ebacf2769046f93cc1cf9546928c2dec7d8282997232a\"\n        },\n        {\n          \"id\": \"lychee-config\",\n          \"requirement\": \"lychee-config\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"59ea7d509c6d2c79a49ebacf2769046f93cc1cf9546928c2dec7d8282997232a\"\n        },\n        {\n          \"id\": \"security-validation\",\n          \"requirement\": \"security-validation\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"0a36b9570f9b19c89a7431c0fe4ae6ff40d0bc1643957dae8e30728b2a82c7ac\"\n        },\n        {\n          \"id\": \"verify-fast\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"5730e2a87ecd718b046cc9bd54056300f5712eb2ea3f77adc925f53c26b76226\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "lychee-hyperframes",
+    "verificationCycle": 1,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "7a03ab3a9389b604d3075b173476d5d0959b8a62",
+      "observedRevision": "7a03ab3a9389b604d3075b173476d5d0959b8a62",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "claude/lychee-hyperframes",
+        "head": "7a03ab3a9389b604d3075b173476d5d0959b8a62"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "e834ca21a739e7c862e5a94f5b4f41634438810506816c3f8057fb3481721a90",
+      "routeFingerprint": "30e7dc48839647467ec22c013318eb18f56a86f74b1f2f728b750c3c9dfc7e0a",
+      "stateFingerprint": "af9fb0cd86978379a19dd8c493d8bd33db30f7725605f9e991d5708d8e236a27",
+      "receiptFingerprint": "81fb732b1a0e9a87a21567e8cf9fe01847552f5e950dadba5ddf5f90242a8f96",
+      "ledgerSeq": 42,
+      "ledgerHash": "5870182aff8e936a381859d3444fff8c1d9ae888f5677af25a191478fb339c3c"
+    },
+    "entries": [
+      {
+        "path": ".lychee.toml",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "2b506f709478d390b730cda42cda8c2247e3524e2795b988b1a0017e3c4cc456",
+        "providerContentId": "cf3adc38d1d3d4a455aa8c9eff52a6ffc92ea11b",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "2ddb07af6f7c0e93bc31f2325bbd5366b75932133ca14343178e00a3937dbc09"
+  },
+  "manifestFingerprint": "e40087b1204c567e821f48c5bbecb8b526b32c8ee2dc0df297aae4969ff1025d",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Exclude hyperframes.heygen.com from the release link check, because the lychee binary rejects its new Let's Encrypt YE2 certificate chain while browsers and OpenSSL accept it.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "links-pass",
+        "requirement": "links-pass",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "lychee-config",
+        "requirement": "lychee-config",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "security-validation",
+        "requirement": "security-validation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "verify-fast",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T16:37:51.384Z",
+    "completedAt": "2026-12-01T16:39:31.582Z",
+    "durationMs": 100198,
+    "phaseDurationsMs": {
+      "planning": 9984,
+      "executing": 6585,
+      "verifying": 82569,
+      "reviewing": 1060
+    },
+    "verificationCycles": 1,
+    "diagnoses": 0,
+    "checksPassed": 4,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "33d53051cd4f85fbf65069d74f18344a2e0ab30ae0e3e2b0ca199f9b67428708"
+}
