@@ -67,5 +67,14 @@ follow-up task, not claimed as current routing quality.
 Semantic-required operations use fail-closed cutover semantics: an unavailable,
 stale, malformed, or unsupported decision cannot silently authorize a mutation.
 Offline inspection, recovery, and deterministic completion validation remain
-usable without a live Jev request. Cached decisions may be used only when their
+usable without a live Jev request.
+
+A project can opt out with `decisionEngine.required: false` in
+`.forgeloop/config.json`; the default stays `true`. With the opt-out and no
+`TYPESAFE_API_KEY`, `contract-create`, `route` and `context-plan` skip the
+decision and use the deterministic route, profile floor and context order, and
+`model-route` / `semantic-plan` fall back only when no decision of that kind was
+ever recorded. Stale or invalid decisions still fail. What is lost is Jev's
+guide exclusion, context ranking and profile escalation; the deterministic
+safety floor, verification, review and completion validators are unchanged. Cached decisions may be used only when their
 existing fingerprint/freshness validators accept them.

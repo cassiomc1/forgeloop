@@ -12,8 +12,12 @@ export async function runDecisionStatus({ target, packageRoot, health = false } 
   } catch (error) {
     if (error.code !== "ARTIFACT_MISSING") throw error;
   }
-  const result = { required: true, engine: DECISION_ENGINE_ID, model: PINNED_JEV_MODEL, credentials: hasTypesafeCredentials() ? "configured" : "missing", status: hasTypesafeCredentials() ? "configured" : "missing" };
-  if (health) result.health = await createTypesafeEngine({ policy }).health();
+  const credentials = hasTypesafeCredentials() ? "configured" : "missing";
+  // "skipped": the project opted out and no key is set, so decisions with a
+  // deterministic fallback are not requested.
+  const status = credentials === "configured" ? "configured" : (policy.required === false ? "skipped" : "missing");
+  const result = { required: policy.required, engine: DECISION_ENGINE_ID, model: PINNED_JEV_MODEL, credentials, status };
+  if (health && (credentials === "configured" || policy.required)) result.health = await createTypesafeEngine({ policy }).health();
   return result;
 }
 

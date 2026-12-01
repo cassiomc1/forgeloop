@@ -366,7 +366,7 @@ Local ForgeLoop configuration settings and policy bindings.
 - `requiredGates` *(array<string>, optional)*
 - `requiredEvidence` *(array<string>, optional)*
 - `decisionEngine` *(object, optional)*
-  - `required` *(boolean, required, const: true)*
+  - `required` *(boolean, required)*
   - `provider` *(string, required, const: `typesafe-jev`)*
   - `model` *(string, required, const: `jev-1.13.0`)*
   - `policyVersion` *(number, required, const: 1)*

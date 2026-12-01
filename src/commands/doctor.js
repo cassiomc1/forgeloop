@@ -20,7 +20,7 @@ function semanticDecisionPlaneFinding() {
     "info",
     ".forgeloop/config.json",
     `Semantic decision plane: ${credentialState}; pinned model ${PINNED_JEV_MODEL}.`,
-    "Set TYPESAFE_API_KEY in the host environment before invoking a new semantic decision; recovery and inspection remain local.",
+    "Set TYPESAFE_API_KEY in the host environment before invoking a new semantic decision, or set decisionEngine.required to false in .forgeloop/config.json to use deterministic routing without it; recovery and inspection remain local.",
   );
 }
 

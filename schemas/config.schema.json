@@ -17,7 +17,7 @@
       "required": ["required", "provider", "model", "policyVersion", "requestTimeoutMs", "maxRetries", "cache"],
       "additionalProperties": false,
       "properties": {
-        "required": { "const": true },
+        "required": { "type": "boolean" },
         "provider": { "const": "typesafe-jev" },
         "model": { "const": "jev-1.13.0" },
         "policyVersion": { "const": 1 },

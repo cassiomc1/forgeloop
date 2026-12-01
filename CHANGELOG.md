@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Decision engine: TypeSafe Jev can be made optional per project with
+  `decisionEngine.required: false`. Without a key, `contract-create`, `route`
+  and `context-plan` then use deterministic results instead of failing with
+  `E_DECISION_ENGINE_AUTH_REQUIRED`. The default stays required and fail-closed.
 - Documentation: `docs/CLI_REFERENCE.md` and `docs/GETTING_STARTED.md` explain
   `TYPESAFE_API_KEY`: where to get it, which commands need it, how to set it
   locally and in CI, and that evidence verification does not.

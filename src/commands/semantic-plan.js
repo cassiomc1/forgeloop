@@ -1,5 +1,6 @@
 import { runSemanticPlan as projectPlan } from "../core/semantic-planning/service.js";
 import { resolveRequiredSemanticDecision } from "../core/decision/resolver.js";
+import { resolveOptionalAwareDecision } from "../core/decision/service.js";
 import { readCurrentDecisionBindings } from "../core/decision/task-bindings.js";
 import { withProjectReadSnapshot } from "../storage/project-read-snapshot.js";
 
@@ -30,8 +31,8 @@ async function projectSnapshotSemanticPlan({ target, packageRoot, taskId, decisi
     const bindings = await readCurrentDecisionBindings(target, packageRoot, taskId);
     // Decision stateFingerprint includes semantic inputs; this reader proves the lifecycle via taskStateFingerprint.
     delete bindings.stateFingerprint;
-    const decision = await resolveRequiredSemanticDecision({ target, packageRoot, taskId, decisionId, decisionKind, currentBindings: bindings });
-    semanticRecommendation = projectionRecommendation(kind, decision.decision);
+    const decision = await resolveOptionalAwareDecision({ target, packageRoot }, () => resolveRequiredSemanticDecision({ target, packageRoot, taskId, decisionId, decisionKind, currentBindings: bindings }));
+    if (decision) semanticRecommendation = projectionRecommendation(kind, decision.decision);
   }
   return projectPlan({ kind, input, semanticRecommendation });
 }

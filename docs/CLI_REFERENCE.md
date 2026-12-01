@@ -37,6 +37,15 @@ evidence and completion (see
   `semantic-plan`. Without it they stop with `E_DECISION_ENGINE_AUTH_REQUIRED`
   (a rejected key gives `E_DECISION_ENGINE_AUTH_INVALID`). `doctor` reports
   whether it is set, and `decision-status --health` checks it live.
+- **Optional per project:** set `"required": false` in the `decisionEngine`
+  block of `.forgeloop/config.json` to run without a key. Then `contract-create`,
+  `route` and `context-plan` skip Jev and use their deterministic results, and
+  `model-route` and `semantic-plan` use the deterministic projection when no
+  decision was ever recorded (a stale decision still fails). With a key set,
+  Jev still runs. `test-utility` keeps needing the key. `decision-status`
+  reports `"status": "skipped"`. Jev can only raise the execution profile, so
+  set `"executionProfile": "balanced"` or `"full"` in the same config to keep a
+  high floor without it.
 - **Not needed** to verify evidence: `evidence-verify` and the independent
   `npx @cassiomc1/forgeloop-verify` run without it. Inspection and recovery
   stay local.

@@ -132,12 +132,12 @@ export async function runRoute({ target, packageRoot, workType, surfaces, risks,
     let semanticRecommendation = null;
     if (target && packageRoot && effectiveTaskId) {
       await ensureSemanticDecision({
-        target, packageRoot, taskId: effectiveTaskId, provider: effectiveSemanticProvider,
+        target, packageRoot, taskId: effectiveTaskId, provider: effectiveSemanticProvider, optional: true,
         request: { decisionKind: "INTAKE", questionSetId: "intake-v1", state: { routeInput: deterministicRoute.input } },
       });
       const questionSet = buildRouteQuestionSet(deterministicRoute.guides);
       const routeDecision = await ensureSemanticDecision({
-        target, packageRoot, taskId: effectiveTaskId, provider: effectiveSemanticProvider,
+        target, packageRoot, taskId: effectiveTaskId, provider: effectiveSemanticProvider, optional: true,
         request: {
           decisionKind: "ROUTE", questionSetId: questionSet.id, questionSet,
           state: { routeInput: deterministicRoute.input, eligibleGuides: deterministicRoute.guides.map((guide) => ({ id: guide, reasons: deterministicRoute.reasons[guide] })) },
@@ -147,7 +147,7 @@ export async function runRoute({ target, packageRoot, workType, surfaces, risks,
       });
       const profileQuestionSet = buildExecutionProfileQuestionSet();
       const profileDecision = await ensureSemanticDecision({
-        target, packageRoot, taskId: effectiveTaskId, provider: effectiveSemanticProvider,
+        target, packageRoot, taskId: effectiveTaskId, provider: effectiveSemanticProvider, optional: true,
         request: {
           decisionKind: "EXECUTION_PROFILE", questionSetId: profileQuestionSet.id, questionSet: profileQuestionSet,
           state: {
@@ -157,10 +157,10 @@ export async function runRoute({ target, packageRoot, workType, surfaces, risks,
           },
         },
       });
-      semanticRecommendation = {
+      semanticRecommendation = routeDecision && profileDecision ? {
         guideRelevance: routeDecision.artifact.decision,
         executionProfile: profileDecision.artifact.decision,
-      };
+      } : null;
     }
     const route = evaluateRoute(routeInput, {
       contract,
