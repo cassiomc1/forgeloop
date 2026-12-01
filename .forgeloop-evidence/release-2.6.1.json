@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "release-2.6.1",
+  "forgeloopVersion": "2.6.1",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:release-2.6.1\",\n      \"digest\": {\n        \"sha256\": \"b1143b89979bc3680238fbbe1198fc28bad860ed5f42712864aae827cc363ab7\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"release-2.6.1\",\n      \"verificationCycle\": 1\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"59477d7571207faf6c6de29215348187f7ca8266e0e13705db373ebb77a2d072\",\n      \"contentDigest\": \"b1143b89979bc3680238fbbe1198fc28bad860ed5f42712864aae827cc363ab7\",\n      \"coveredPaths\": [\n        \"CHANGELOG.md\",\n        \"benchmarks/storage-sqlite/stable-2.6.1-writer-review.json.gz\",\n        \"docs/AGENT_PROTOCOL_SUMMARY.md\",\n        \"docs/RELEASE_CHECKLIST.md\",\n        \"integrations/mcp/package-lock.json\",\n        \"package-lock.json\",\n        \"package.json\",\n        \"scripts/check-repository-hygiene.mjs\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"ab118c0082676d35e160229d8669ee4985fb17c338a5ad9ee2f3b872859e79f7\",\n      \"routeFingerprint\": \"af4411aeec276ee27e555cb94f6b808b0b36274d5717e41db9cbbd812ddb26b4\",\n      \"stateFingerprint\": \"40695560c9f84d4eb3dee066ac83947fc4acfadcbdbe97bcd2bb0e9deb15c167\",\n      \"receiptFingerprint\": \"808e72b88d3b68330e37361d9c4de1a239ab7f6cfb5f5084fbeaa6c4088bcdd1\",\n      \"ledgerSeq\": 40,\n      \"ledgerHash\": \"984942feee4b1a46d9c7c449a1e56bdb3ece011af683696a8f86b8a0fdbacb2e\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"documentation-site\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"bb4c8b4131a49ebbe9511ad6c788a61fc53fbe027caa5c1fb4bf9f13da712601\"\n        },\n        {\n          \"id\": \"release-ready\",\n          \"requirement\": \"release-ready\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"ddf0e429c694806587ba5270762abc445ab047ebbe0ea7996b57a9aae5ec209f\"\n        },\n        {\n          \"id\": \"release-smoke\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"cb3c6326ac15962b564e33f8f40c22d3563dc081c4ac518a471aca91c2488c84\"\n        },\n        {\n          \"id\": \"stable-review\",\n          \"requirement\": \"stable-review\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"fd71441627f7ab84dda14cc6db8acc853b05733221222567077ccc5ff7110b63\"\n        },\n        {\n          \"id\": \"verify-prepush\",\n          \"requirement\": \"verify-prepush\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"7dfb922deb580ef32e918a3ed10011e56554dd41879e218dcf1a44753509d1ff\"\n        },\n        {\n          \"id\": \"writer-bindings\",\n          \"requirement\": \"security-validation\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"860ae6bd7cac47cbf6add32e89193063e574820824018126ae3416532f4a19d3\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "release-2.6.1",
+    "verificationCycle": 1,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "dab493a9ae33a3eb7ad1a08fa408cebe5bb0b5ae",
+      "observedRevision": "dab493a9ae33a3eb7ad1a08fa408cebe5bb0b5ae",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "fix/decision-cache-policy",
+        "head": "dab493a9ae33a3eb7ad1a08fa408cebe5bb0b5ae"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "ab118c0082676d35e160229d8669ee4985fb17c338a5ad9ee2f3b872859e79f7",
+      "routeFingerprint": "af4411aeec276ee27e555cb94f6b808b0b36274d5717e41db9cbbd812ddb26b4",
+      "stateFingerprint": "40695560c9f84d4eb3dee066ac83947fc4acfadcbdbe97bcd2bb0e9deb15c167",
+      "receiptFingerprint": "808e72b88d3b68330e37361d9c4de1a239ab7f6cfb5f5084fbeaa6c4088bcdd1",
+      "ledgerSeq": 40,
+      "ledgerHash": "984942feee4b1a46d9c7c449a1e56bdb3ece011af683696a8f86b8a0fdbacb2e"
+    },
+    "entries": [
+      {
+        "path": "benchmarks/storage-sqlite/stable-2.6.1-writer-review.json.gz",
+        "operation": "ADDED",
+        "kind": "FILE",
+        "sha256": "ed7ee287097a751756675a1cf62f3cdd6ff3c2f8541be0d9a116a35cf1c3a7e7",
+        "providerContentId": "df33a7c70f926e4938b726516890a7f9306932be",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "CHANGELOG.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "8ac08c3e2d6b934a691253541fb8c77a99cb16888c9319a4ce56b1713cae5bb5",
+        "providerContentId": "3ed806531be16f29cd69d19e9db38d1f79397a69",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/AGENT_PROTOCOL_SUMMARY.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "a5c770357d03cd465834f4eb730c9e6565a46209c9ee7bcfe9e58278d0be68c9",
+        "providerContentId": "74d27cf25ab46cef39d21a9d8d49f5b36d44a395",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/RELEASE_CHECKLIST.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "6c2db8953af1de297c860554eecbe2e0341879f595b5cbfbad480cad7ab1ac15",
+        "providerContentId": "e33b5c98b96340953ab61dd8e5311685b078e4fc",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "integrations/mcp/package-lock.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "06d6548930d62ba9222f2a2488f59091f949b0e7d2fca9b3f2da06fa163e7700",
+        "providerContentId": "01770b4d8e65194dd1c749ab2d9474236286a2a9",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "package-lock.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "47075762e6ac9c992b7d01cd4b2c5098a5f7b7301f95904f2f41cbb98af317df",
+        "providerContentId": "5970bd031de48297d7b31d5a91c86fa1a3256130",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "package.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "9f00f3c012395d8e251ea0c7a3f30039cfec799d8dae77b8b8efb723227581ec",
+        "providerContentId": "759432bbdeb5d93be147618a7e77273019bd5539",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "scripts/check-repository-hygiene.mjs",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "994f0827a26194f284e5d4ec8e1008ee5bb16f6ecaf4dab9d0cb6cddac7fe785",
+        "providerContentId": "d0b05e6be65fd167b33ba233caa8faedd50ff811",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "b1143b89979bc3680238fbbe1198fc28bad860ed5f42712864aae827cc363ab7"
+  },
+  "manifestFingerprint": "59477d7571207faf6c6de29215348187f7ca8266e0e13705db373ebb77a2d072",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Prepare the authorized stable 2.6.1 patch release for the configured-policy decision-cache fix, with synchronized package identity, documentation and source-bound writer review.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "documentation-site",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "release-ready",
+        "requirement": "release-ready",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "release-smoke",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "stable-review",
+        "requirement": "stable-review",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "verify-prepush",
+        "requirement": "verify-prepush",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "writer-bindings",
+        "requirement": "security-validation",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T18:48:43.180Z",
+    "completedAt": "2026-12-01T19:13:25.175Z",
+    "durationMs": 1481995,
+    "phaseDurationsMs": {
+      "planning": 61154,
+      "executing": 103513,
+      "verifying": 1316978,
+      "reviewing": 350
+    },
+    "verificationCycles": 1,
+    "diagnoses": 0,
+    "checksPassed": 6,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "81a3228ed55240218cdaa77c0d019b098f7c3acb3d0f460098b72a9bf758ef9a"
+}
