@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "release-2.6.0-evidence-budget",
+  "forgeloopVersion": "2.6.0",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:release-2.6.0-evidence-budget\",\n      \"digest\": {\n        \"sha256\": \"4ec7a5c95956f2a6e776238f59a4ce44b4505f205253a3e925ca2bc5beec4b41\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"release-2.6.0-evidence-budget\",\n      \"verificationCycle\": 1\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"640b85f6bd57f630f6e727fa33afcf852574115385f3e66180a5f812d23e5200\",\n      \"contentDigest\": \"4ec7a5c95956f2a6e776238f59a4ce44b4505f205253a3e925ca2bc5beec4b41\",\n      \"coveredPaths\": [\n        \"scripts/check-repository-hygiene.mjs\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"924840f41f709b8c8e47668922e0a7eeb60e5cf571cca568099386d6e2283ffa\",\n      \"routeFingerprint\": \"b1d26b1b6ccefc0899b3c90511b78f22580e5975c7feabe5b2033b459e8ba2dd\",\n      \"stateFingerprint\": \"1f6e27bde77ecbbd3f22535cd8c7eb6ac2217c4b8ae586acacf400f3354c409a\",\n      \"receiptFingerprint\": \"b5f655bb27cc85c52c3ba38b7f4ac39daa00ccafb7d4f9432b84f70c12920e42\",\n      \"ledgerSeq\": 37,\n      \"ledgerHash\": \"38e22080c04441d1e99fa83e0b48e66fa58e920387548e827339e45e3e045ead\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"ci-hygiene\",\n          \"requirement\": \"ci-hygiene\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"f32c34aaeef5be73b5813dd0fe6771223fc9de026ab2c4a4be1dfa1f187b1609\"\n        },\n        {\n          \"id\": \"hygiene\",\n          \"requirement\": \"hygiene\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"85b7d2ccd4b7d1822b45daf9cdef1a750f05a26c05a6cd110aed55aaf7e25e4b\"\n        },\n        {\n          \"id\": \"hygiene-tests\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"1b5b1d1571eeba3b0f270e006fb5c158a8eea0dec17b0b0943719931c149883c\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "release-2.6.0-evidence-budget",
+    "verificationCycle": 1,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "c6e28ec17be4402be7e326283d3a266b825d080a",
+      "observedRevision": "c6e28ec17be4402be7e326283d3a266b825d080a",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "claude/release-2.6.0",
+        "head": "c6e28ec17be4402be7e326283d3a266b825d080a"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "924840f41f709b8c8e47668922e0a7eeb60e5cf571cca568099386d6e2283ffa",
+      "routeFingerprint": "b1d26b1b6ccefc0899b3c90511b78f22580e5975c7feabe5b2033b459e8ba2dd",
+      "stateFingerprint": "1f6e27bde77ecbbd3f22535cd8c7eb6ac2217c4b8ae586acacf400f3354c409a",
+      "receiptFingerprint": "b5f655bb27cc85c52c3ba38b7f4ac39daa00ccafb7d4f9432b84f70c12920e42",
+      "ledgerSeq": 37,
+      "ledgerHash": "38e22080c04441d1e99fa83e0b48e66fa58e920387548e827339e45e3e045ead"
+    },
+    "entries": [
+      {
+        "path": "scripts/check-repository-hygiene.mjs",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "1853bca536e6a434acea2ee886acb465183c08df1e27ba4c4789165225ab98e7",
+        "providerContentId": "27651315a3eaa08b24b79ecf6d34935b10eb8136",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "4ec7a5c95956f2a6e776238f59a4ce44b4505f205253a3e925ca2bc5beec4b41"
+  },
+  "manifestFingerprint": "640b85f6bd57f630f6e727fa33afcf852574115385f3e66180a5f812d23e5200",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Raise the storage evidence file budget by one for the 2.6.0 writer review so repository hygiene passes in CI.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "ci-hygiene",
+        "requirement": "ci-hygiene",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "hygiene",
+        "requirement": "hygiene",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "hygiene-tests",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T15:42:01.587Z",
+    "completedAt": "2026-12-01T15:43:20.978Z",
+    "durationMs": 79391,
+    "phaseDurationsMs": {
+      "planning": 31482,
+      "executing": 10768,
+      "verifying": 35150,
+      "reviewing": 1991
+    },
+    "verificationCycles": 1,
+    "diagnoses": 0,
+    "checksPassed": 3,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "6156b49d785048a3e4829be17c9be11a53db22a854fe9f7923db90e900c20f84"
+}
