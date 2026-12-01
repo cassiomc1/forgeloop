@@ -4,6 +4,31 @@ This is the current release checklist for the PolyForm Noncommercial-licensed
 `@cassiomc1/forgeloop` package. It is a preparation and verification checklist;
 it does not authorize publication.
 
+## Stable 2.6.0 candidate — 2026-12-01
+
+`2.6.0` is a minor release of the core package.
+
+- **Decision engine:** TypeSafe Jev is optional per project with
+  `decisionEngine.required: false`. Without a key, `contract-create`, `route`
+  and `context-plan` use deterministic results; the default stays required and
+  fail-closed.
+- **Storage:** a maintenance owner record replaced by a concurrent resumer is
+  re-read instead of being reported as malformed.
+- **Performance:** `task/audit-view` builds its sections inside one owned
+  ledger audit.
+
+Its runtime change is bound by
+[`stable-2.6.0-writer-review.json.gz`](../benchmarks/storage-sqlite/stable-2.6.0-writer-review.json.gz),
+a delta review against 2.5.0.
+
+Publish from the merged release commit with `npm-publish.yml`
+(`confirm: PUBLISH PUBLIC PACKAGE`, dist-tag `latest`), then verify:
+
+```bash
+npm view @cassiomc1/forgeloop version dist-tags --json
+npm run release:identity -- --version 2.6.0 --release-commit <release-tag-commit>
+```
+
 ## Stable 2.5.0 candidate — 2026-11-20
 
 `2.5.0` is a minor release of the core package.

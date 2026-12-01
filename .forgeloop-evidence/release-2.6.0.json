@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "release-2.6.0",
+  "forgeloopVersion": "2.6.0",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:release-2.6.0\",\n      \"digest\": {\n        \"sha256\": \"1fc3c9601a79180989aadab0e4d07fd508d3e704ec0fa160b8afee8177394020\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"release-2.6.0\",\n      \"verificationCycle\": 3\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"27aa1a54b36be3cc22eda8b7212bf0084db57deee851aed886713cdfeacb77f5\",\n      \"contentDigest\": \"1fc3c9601a79180989aadab0e4d07fd508d3e704ec0fa160b8afee8177394020\",\n      \"coveredPaths\": [\n        \"CHANGELOG.md\",\n        \"DOCS_INDEX.md\",\n        \"README.md\",\n        \"THREAT_MODEL.md\",\n        \"benchmarks/storage-sqlite/stable-2.6.0-writer-review.json.gz\",\n        \"docs/AGENT_PROTOCOL_SUMMARY.md\",\n        \"docs/CLI_REFERENCE.md\",\n        \"docs/GETTING_STARTED.md\",\n        \"docs/MODEL_ROUTING.md\",\n        \"docs/RELEASE_CHECKLIST.md\",\n        \"docs/SEMANTIC_DECISION_PLANE.md\",\n        \"integrations/mcp/package-lock.json\",\n        \"package-lock.json\",\n        \"package.json\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"68ee877b8030fa1cfcb1f1ac37d1f4d6645d8ac7224aa9127ffba52c73f1cf69\",\n      \"routeFingerprint\": \"fdae2210beacddbac206210835cc0e61e65722de25856a5547495af04050a9e4\",\n      \"stateFingerprint\": \"1a841924af4a8d763230348490e18470d3e6ba64d5b3bac198445d9c1eb1811c\",\n      \"receiptFingerprint\": \"ce27e00b5e197b0a2d2d0383d0f6270654023655744c31a66bc07ccb4daaf40c\",\n      \"ledgerSeq\": 68,\n      \"ledgerHash\": \"0b2401149fce62a55370fde847086c73e7cef5c6ae44f1695158ea10d18e3772\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"full-tests\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"527c484bcc3bb219e92ed61f99ff968f31143f89e53fda93d09b74c0ce3177d4\"\n        },\n        {\n          \"id\": \"release-ready\",\n          \"requirement\": \"release-ready\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"ddf0e429c694806587ba5270762abc445ab047ebbe0ea7996b57a9aae5ec209f\"\n        },\n        {\n          \"id\": \"security-validation\",\n          \"requirement\": \"security-validation\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"0a36b9570f9b19c89a7431c0fe4ae6ff40d0bc1643957dae8e30728b2a82c7ac\"\n        },\n        {\n          \"id\": \"stable-review\",\n          \"requirement\": \"stable-review\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"fd71441627f7ab84dda14cc6db8acc853b05733221222567077ccc5ff7110b63\"\n        },\n        {\n          \"id\": \"verify-prepush\",\n          \"requirement\": \"verify-prepush\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"7dfb922deb580ef32e918a3ed10011e56554dd41879e218dcf1a44753509d1ff\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "release-2.6.0",
+    "verificationCycle": 3,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "d2d7e0a34b066e1cf14aa9f1dd2c2aac554311c5",
+      "observedRevision": "d2d7e0a34b066e1cf14aa9f1dd2c2aac554311c5",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "claude/release-2.6.0",
+        "head": "d2d7e0a34b066e1cf14aa9f1dd2c2aac554311c5"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "68ee877b8030fa1cfcb1f1ac37d1f4d6645d8ac7224aa9127ffba52c73f1cf69",
+      "routeFingerprint": "fdae2210beacddbac206210835cc0e61e65722de25856a5547495af04050a9e4",
+      "stateFingerprint": "1a841924af4a8d763230348490e18470d3e6ba64d5b3bac198445d9c1eb1811c",
+      "receiptFingerprint": "ce27e00b5e197b0a2d2d0383d0f6270654023655744c31a66bc07ccb4daaf40c",
+      "ledgerSeq": 68,
+      "ledgerHash": "0b2401149fce62a55370fde847086c73e7cef5c6ae44f1695158ea10d18e3772"
+    },
+    "entries": [
+      {
+        "path": "benchmarks/storage-sqlite/stable-2.6.0-writer-review.json.gz",
+        "operation": "ADDED",
+        "kind": "FILE",
+        "sha256": "d5f101fa6d4acaad77a73699767ca888528225214cb2b3c2d6f2780da99bb13c",
+        "providerContentId": "c8af1fcc42e73d035e8f1a9925301a8629c68cad",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "CHANGELOG.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "470987280762754804a9e1c4ae980073c94b23c642a77dc32ca54046ec033b2b",
+        "providerContentId": "224164018396b89fc5da4085b81ea3d07bfb5c09",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "DOCS_INDEX.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "2dbbbbf6d3f5cb4a73b2fc00968b3de649cabf628acbd6b490e03bf6f1c54256",
+        "providerContentId": "9456808e9b7e8904a9b8887b2b38a23176c8a210",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/AGENT_PROTOCOL_SUMMARY.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "f2a92577df014ec1cf2194d9d699c3c449b6dac7cb44beee9521293eb17e6187",
+        "providerContentId": "f04045678a78bb083b09cfb3e387d862f5612393",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/CLI_REFERENCE.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "4ea7fbc3c251b1737a9ba2bd56d327d2833251b90e410e3511676c6bbd707b89",
+        "providerContentId": "af95171b852f76797e278c340dacbedda78c9325",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/GETTING_STARTED.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "eeba7255c6de454044a5e149e59a52372814bae8d7be962f8005824a2c03de33",
+        "providerContentId": "6aea6dd5319177cde6bf2cff82e4535000c704d9",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/MODEL_ROUTING.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "f663fbf0b315b371d336b4c5dad8a66123eb0b78330d8802c77ebd48b1bc5015",
+        "providerContentId": "862a7578c2dda635918cc5d038463e63ac882429",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/RELEASE_CHECKLIST.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "f827032407d16caefca78217fd08a08aa8055761062f874929adee16bbcf765a",
+        "providerContentId": "4544ddd771b150816004a64c8a117afe15b720f6",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/SEMANTIC_DECISION_PLANE.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "1a933ef0bdd39b2e4d2c5f93eff278b62a57262199f4dc3c689c407d122d8c24",
+        "providerContentId": "d23a20facff960c0c490a87ff14b6b40c3fb57da",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "integrations/mcp/package-lock.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "57a133341c3f3b2ad5fd63982b3dd26bee491e69234a0a3604a1c51ac5015ba9",
+        "providerContentId": "f414b568367bbde2a86591e8ba00a036af1e7513",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "package-lock.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "88b22eab479249c6ae23051379c546513151602043de584aa3cf593bea250b4a",
+        "providerContentId": "7771890e01f1cdb35e745a971a1ecd399289910b",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "package.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "0821ff57032c87a1c3e2af26bc697bb413fb34925b63ed01c246f36f6a8c4bdf",
+        "providerContentId": "5109d2dc7d7635ccad7ea492e247cf1fc350037b",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "README.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "d37c0334ec3f67d2db1c79fe76b1fe7e381beb8c3ab6ca28cda1b11f90c5a985",
+        "providerContentId": "53bf4deffb12a3f0e3860d224bf7496ae1b80d95",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "THREAT_MODEL.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "4f436b16d847cbf43fe393e63f16482babb69c6a4d8c8cadef86d84d76bf09e6",
+        "providerContentId": "6a30d849c15335040ef5f0140c65f5c4325eeec6",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "1fc3c9601a79180989aadab0e4d07fd508d3e704ec0fa160b8afee8177394020"
+  },
+  "manifestFingerprint": "27aa1a54b36be3cc22eda8b7212bf0084db57deee851aed886713cdfeacb77f5",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Prepare stable 2.6.0 with the optional TypeSafe Jev engine, align documentation with the opt-out, and add the version-bound writer review.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "full-tests",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "release-ready",
+        "requirement": "release-ready",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "security-validation",
+        "requirement": "security-validation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "stable-review",
+        "requirement": "stable-review",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "verify-prepush",
+        "requirement": "verify-prepush",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T14:44:19.680Z",
+    "completedAt": "2026-12-01T15:28:28.049Z",
+    "durationMs": 2648369,
+    "phaseDurationsMs": {
+      "planning": 31859,
+      "executing": 96456,
+      "verifying": 2519737,
+      "reviewing": 317
+    },
+    "verificationCycles": 3,
+    "diagnoses": 3,
+    "checksPassed": 5,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "994d6bc66db2ce0ed14970784e199c5e20fe7acfbf863896179f7e0e748448c4"
+}

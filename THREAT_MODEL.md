@@ -306,6 +306,7 @@ that cannot be obtained fails closed rather than silently weakening routing.
 | --- | --- |
 | High-confidence Jev exclusion removes a deterministic mandatory safety guide | Protection derives from the router's own canonical safety reason set; `external-service` and other trust-boundary reasons retain `security` with `MANDATORY_SAFETY_GUIDE` |
 | Semantic plane drifts from deterministic eligibility | Jev operates only on deterministically eligible guides; it never creates eligibility, lowers the profile floor, or bypasses fail-closed cutover |
+| Decision engine silently disabled | The engine is skipped only when project config explicitly sets `decisionEngine.required: false` and no key is present; the default stays required and fails closed, and the deterministic safety floor, verification, review and completion validators run unchanged |
 
 `tests/execution-profile.test.js`, `tests/jev-decision-enforcement.test.js`,
 `tests/decision-cutover.test.js`.
