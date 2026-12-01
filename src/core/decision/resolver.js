@@ -134,5 +134,8 @@ async function resolveSelectedSemanticDecision({ target, packageRoot, taskId, de
       if (decisionId) throw error;
     }
   }
-  throw decisionError(DECISION_ERROR_CODES.REQUIRED, `No fresh canonical Jev decision is available for ${decisionKind ?? "the requested operation"}.`);
+  const error = decisionError(DECISION_ERROR_CODES.REQUIRED, `No fresh canonical Jev decision is available for ${decisionKind ?? "the requested operation"}.`);
+  // Lets an opted-out project tell "never decided" apart from "decided but stale".
+  if (records.length === 0 && !decisionId) error.noRecordedDecision = true;
+  throw error;
 }

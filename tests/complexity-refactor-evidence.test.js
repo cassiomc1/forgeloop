@@ -38,7 +38,7 @@ test("createConfig keeps the pinned decision policy behavior unchanged", () => {
     complianceMode: "advisory",
     decisionEngine: { ...DECISION_DEFAULT_POLICY, requestTimeoutMs: 12_000 },
   }).decisionEngine, { ...DECISION_DEFAULT_POLICY, requestTimeoutMs: 12_000 });
-  for (const invalid of [{ model: "jev-0.0.1" }, { required: false }, { provider: "other" }, { maxRetries: 9 }]) {
+  for (const invalid of [{ model: "jev-0.0.1" }, { required: "no" }, { provider: "other" }, { maxRetries: 9 }]) {
     assert.throws(
       () => createConfig({ complianceMode: "advisory", decisionEngine: invalid }),
       (error) => error.code === "E_DECISION_POLICY_INVALID",

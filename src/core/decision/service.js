@@ -6,7 +6,8 @@ import { DECISION_DEFAULT_POLICY, PINNED_JEV_MODEL, SEMANTIC_DECISION_RECORDED_E
 import { buildDecisionArtifact, decisionArtifactFingerprint, readDecisionArtifact, writeDecisionArtifact } from "./artifact.js";
 import { decisionEventDetails, decisionSupersededEventDetails } from "./events.js";
 import { createTypesafeEngine } from "../../adapters/typesafe/engine.js";
-import { normalizeDecisionPolicy, decisionPolicyFingerprint } from "./policy.js";
+import { normalizeDecisionPolicy, decisionPolicyFingerprint, isDecisionEngineOptional } from "./policy.js";
+import { hasTypesafeCredentials } from "../../adapters/typesafe/client.js";
 import { validateDecisionRequest } from "./request.js";
 import { normalizeDecisionResult } from "./result.js";
 import { randomUUID } from "node:crypto";
@@ -150,7 +151,7 @@ export async function ensureSemanticDecision(options = {}) {
   return withDecisionScope(options, ensureSelectedSemanticDecision);
 }
 
-async function ensureSelectedSemanticDecision({ target, packageRoot, taskId, decisionId, request, provider = null, allowNetwork = true }) {
+async function ensureSelectedSemanticDecision({ target, packageRoot, taskId, decisionId, request, provider = null, allowNetwork = true, optional = false }) {
   const { policy, validated, cached } = await withProjectReadSnapshot(target, async () => {
     const policy = await loadPolicy(target, packageRoot);
     const taskBindings = await readCurrentDecisionBindings(target, packageRoot, taskId);
@@ -176,6 +177,28 @@ async function ensureSelectedSemanticDecision({ target, packageRoot, taskId, dec
     return { policy, validated, cached };
   });
   if (cached) return { artifact: cached, artifactFingerprint: decisionArtifactFingerprint(cached), cached: true, policy };
+  // Callers that pass optional=true have a deterministic fallback. They get
+  // null only when the project opted out and no engine is reachable.
+  if (optional && !provider && !getTestSemanticProvider() && isDecisionEngineOptional(policy) && !hasTypesafeCredentials()) return null;
   if (!allowNetwork && !provider) throw decisionError(DECISION_ERROR_CODES.REQUIRED, `A current ${validated.decisionKind} decision is required.`);
   return recordSemanticDecision({ target, packageRoot, taskId, decisionId, request: { ...request, questionSet: validated.questionSet }, provider });
+}
+
+/** True when the project config explicitly opts out of the mandatory Jev engine. */
+export async function isSemanticDecisionOptional(target, packageRoot) {
+  return isDecisionEngineOptional(await loadPolicy(target, packageRoot));
+}
+
+/**
+ * Run a required-decision read. When the project opted out and no decision was
+ * ever recorded, return null so the caller uses its deterministic projection.
+ * Stale or invalid decisions still fail.
+ */
+export async function resolveOptionalAwareDecision({ target, packageRoot }, read) {
+  try {
+    return await read();
+  } catch (error) {
+    if (error.code === DECISION_ERROR_CODES.REQUIRED && error.noRecordedDecision === true && await isSemanticDecisionOptional(target, packageRoot)) return null;
+    throw error;
+  }
 }

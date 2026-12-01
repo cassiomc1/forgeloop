@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "typesafe-optional",
+  "forgeloopVersion": "2.5.0",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:typesafe-optional\",\n      \"digest\": {\n        \"sha256\": \"f1406c77c4794f1e0de07d238f962ae7b3fcdc414d9bb30dc8145f770928ab95\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"typesafe-optional\",\n      \"verificationCycle\": 2\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"3a60fc88f76b42414c181f751132b026a6adeeb55ba5283447605c467453185d\",\n      \"contentDigest\": \"f1406c77c4794f1e0de07d238f962ae7b3fcdc414d9bb30dc8145f770928ab95\",\n      \"coveredPaths\": [\n        \"CHANGELOG.md\",\n        \"docs/ARTIFACT_REFERENCE.md\",\n        \"docs/CLI_REFERENCE.md\",\n        \"docs/SEMANTIC_DECISION_PLANE.md\",\n        \"schemas/config.schema.json\",\n        \"src/commands/context-plan.js\",\n        \"src/commands/contract-create.js\",\n        \"src/commands/decision-status.js\",\n        \"src/commands/doctor.js\",\n        \"src/commands/model-route.js\",\n        \"src/commands/route.js\",\n        \"src/commands/semantic-plan.js\",\n        \"src/core/decision/policy.js\",\n        \"src/core/decision/resolver.js\",\n        \"src/core/decision/service.js\",\n        \"tests/complexity-refactor-evidence.test.js\",\n        \"tests/decision-engine-optional.test.js\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"4f2803e3087303e9c455d9fc1228e8fcbd61d89a30cfb0f3362a9b2c42c443fb\",\n      \"routeFingerprint\": \"9344f3d97d226fab2a8107d9bd322a26a7b4f98ba57ac7d504a33522e829d723\",\n      \"stateFingerprint\": \"fd496f450ce150bba41a672cd41be59bb0a2877587935a30b1150a0c356b1ab5\",\n      \"receiptFingerprint\": \"94287afbe283994fbf8649c55ebf7b4b8ee48dc52848a2c44586267ff2d37277\",\n      \"ledgerSeq\": 71,\n      \"ledgerHash\": \"efb98d806d011f21216a7b6d4f1899b3e554e8c2abb00c91cb870dce3756339b\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"decision-tests\",\n          \"requirement\": \"decision-tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"7fb6529c621ed15628c449771d04879a20abfd5961d348d3a97cfd87ced9b192\"\n        },\n        {\n          \"id\": \"full-tests\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"527c484bcc3bb219e92ed61f99ff968f31143f89e53fda93d09b74c0ce3177d4\"\n        },\n        {\n          \"id\": \"optional-engine\",\n          \"requirement\": \"optional-engine\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"23b0e3d17e52086848dc0f71bc845bb9aa35f8a9307fc9b9d06e36072a0b3ab6\"\n        },\n        {\n          \"id\": \"security-validation\",\n          \"requirement\": \"security-validation\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"d60c91dad315936685de044de2704d0e91903db7e15186d1708d3c7168cff8dc\"\n        },\n        {\n          \"id\": \"verify-fast\",\n          \"requirement\": \"verify-fast\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"5730e2a87ecd718b046cc9bd54056300f5712eb2ea3f77adc925f53c26b76226\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "typesafe-optional",
+    "verificationCycle": 2,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "5883858b0d5e5fab424779d6f7f42fa086a34dc4",
+      "observedRevision": "5883858b0d5e5fab424779d6f7f42fa086a34dc4",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "claude/typesafe-optional",
+        "head": "5883858b0d5e5fab424779d6f7f42fa086a34dc4"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "4f2803e3087303e9c455d9fc1228e8fcbd61d89a30cfb0f3362a9b2c42c443fb",
+      "routeFingerprint": "9344f3d97d226fab2a8107d9bd322a26a7b4f98ba57ac7d504a33522e829d723",
+      "stateFingerprint": "fd496f450ce150bba41a672cd41be59bb0a2877587935a30b1150a0c356b1ab5",
+      "receiptFingerprint": "94287afbe283994fbf8649c55ebf7b4b8ee48dc52848a2c44586267ff2d37277",
+      "ledgerSeq": 71,
+      "ledgerHash": "efb98d806d011f21216a7b6d4f1899b3e554e8c2abb00c91cb870dce3756339b"
+    },
+    "entries": [
+      {
+        "path": "CHANGELOG.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "adcd8f3a1b49b88ddd4430344c189eb79a6f1f78ac7c6f6df3cf1482dbf434c2",
+        "providerContentId": "5b380b7458eaf39f21a5a9bff70b6c91079d66a9",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/ARTIFACT_REFERENCE.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "5a6f554bc820322fe9a33d92f014adfe52ee62fb3bbe15e63b0c0b25f7bf07da",
+        "providerContentId": "8d14c91593a032e045ee30cb23fef75c6373003e",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/CLI_REFERENCE.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "46a058d775f8ce8c29ff2c041eb52fcb8f89c75be9decebc66bee5b7dec25649",
+        "providerContentId": "58f312736c97d9f7cee6a0b33fd49b8835d98330",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "docs/SEMANTIC_DECISION_PLANE.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "f05017ca11ee1c35e8e168fdea5b9cc13003c3b3a85117d31a9b8a1b2db045c4",
+        "providerContentId": "da52fa3e6ec6536aeeaac744317420f8a3d7b8e6",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "schemas/config.schema.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "03bfd9f67fbb7689cf076b821e901eeeb544a9b0a252547bfd8f59c2ed6039ea",
+        "providerContentId": "d07a92be24e5a5379c3598012e60e22614cc75d4",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/context-plan.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "a565ebcf0544bcab0536da5c68f95d3733a561e02f9efe186d930d80b1c142a1",
+        "providerContentId": "ee8e78163ad9db3243426792f13d7a36f42e544c",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/contract-create.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "fa3d4d7eb7a6b81acfcb08f7ac9c345054c58eecc38ec93a4d3357104779e48c",
+        "providerContentId": "fafda5dbff1f18f7e35ef94067c6e2e78864e318",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/decision-status.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "36a816f44d6800331fbc8936fe87dd5ad99c38fd31fea2d970c02aca35e706a6",
+        "providerContentId": "9a3e4c7586a24be7c85915f1eac2ad53f8bde515",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/doctor.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "da67d526bfe9fdfb3fc00ac6f4e6939328b97c89cd9152720250bef7bec923e1",
+        "providerContentId": "e9c308195cc07bdd8c5c12154b1b0465656b63b0",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/model-route.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "3a38854941297a0c7fafb573821be2e21ebc0b3508df4ecc64011e3df29ac4fe",
+        "providerContentId": "cc141a34da55fe7218100e6bdca5e738664ec45f",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/route.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "1ba7b778e2b07a6c847c1f169677acd9d449b12d59dd790929c9a38774d63f2b",
+        "providerContentId": "5c9d88e15dfde0b111a9e06f4d3add04508e57d1",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/commands/semantic-plan.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "ee22ee53761f408a998308af45a4b6f4032e2b0fb095a135c896bb7865f37a08",
+        "providerContentId": "1a8ece75ba28cbf85e29d41c7b8487f9cea66b59",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/core/decision/policy.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "819a8da496240e14fb3466bb1aaaae9f50cf224a409e7dbbc5ccc43c49173f8e",
+        "providerContentId": "99f681cbda4865d1ac7d1f9b12513efd55fc0456",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/core/decision/resolver.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "a73409791977411d1e8ccee7331765f8f0949d9ed6b45920603733dbdd59705a",
+        "providerContentId": "518e579b7bfd178c7be26b9b9f187129e0343da4",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "src/core/decision/service.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "b8d4b2dc126c69569e40990591727ea4a0cc8780ba75853a4319cedfc9d65bd3",
+        "providerContentId": "a51c2fdf69961c290b4a8dcf15c73e88f3238844",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "tests/complexity-refactor-evidence.test.js",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "1f5bdc88c966f85a0a7b86e5a77b90588b19d9e5dff3a54a50e68bbf13446d16",
+        "providerContentId": "d15a6fb086aee4bce50ffe9455324db4997197e6",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "tests/decision-engine-optional.test.js",
+        "operation": "ADDED",
+        "kind": "FILE",
+        "sha256": "14bf313fd6c6ec70d445cf382905ffdd04451feab74f94b1944dc9291a7d905d",
+        "providerContentId": "f56f83a6fa8658c2fe1f3b5ecfccd67b054cc813",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "f1406c77c4794f1e0de07d238f962ae7b3fcdc414d9bb30dc8145f770928ab95"
+  },
+  "manifestFingerprint": "3a60fc88f76b42414c181f751132b026a6adeeb55ba5283447605c467453185d",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Make the TypeSafe Jev semantic decision engine optional through an explicit project config opt-out, keeping the mandatory fail-closed behavior as the default.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "decision-tests",
+        "requirement": "decision-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "full-tests",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "optional-engine",
+        "requirement": "optional-engine",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "security-validation",
+        "requirement": "security-validation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "verify-fast",
+        "requirement": "verify-fast",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T12:38:02.714Z",
+    "completedAt": "2026-12-01T13:52:07.392Z",
+    "durationMs": 4444678,
+    "phaseDurationsMs": {
+      "planning": 372054,
+      "executing": 630029,
+      "verifying": 3438085,
+      "reviewing": 4510
+    },
+    "verificationCycles": 2,
+    "diagnoses": 1,
+    "checksPassed": 5,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "298fcb0ea0f09b6078aaf04b0c8d2ae3d75a40e99a890c31470f40c1d6023644"
+}

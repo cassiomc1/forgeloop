@@ -14,13 +14,14 @@ export async function runContextPlan({ target, packageRoot, taskId, decisionId, 
     })));
     const questionSet = buildContextQuestionSet(normalized);
     const decision = await ensureSemanticDecision({
-      target, packageRoot, taskId, decisionId, provider, allowNetwork: !readOnly,
+      target, packageRoot, taskId, decisionId, provider, allowNetwork: !readOnly, optional: true,
       request: {
         decisionKind: "CONTEXT_PLAN", questionSetId: questionSet.id, questionSet,
         state: { candidates: normalized.map(({ id, sourceRef, kind, summary, required, mandatory, risk, trust }) => ({ id, sourceRef, kind, summary, required, mandatory, risk, trust })) },
         candidateIds: normalized.map((candidate) => candidate.id), candidateSetFingerprint,
       },
     });
+    if (!decision) return compileContext({ profile, candidates, mandatoryIds });
     return compileContext({ profile, candidates, mandatoryIds, semanticRanker: () => ({ rankedIds: decision.artifact.decision?.rankedIds ?? [], excludedIds: decision.artifact.decision?.excludedIds ?? [] }) });
   }
   return compileContext({ profile, candidates, mandatoryIds });

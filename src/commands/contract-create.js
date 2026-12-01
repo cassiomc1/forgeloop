@@ -138,7 +138,7 @@ export async function runContractCreate({ target, packageRoot, taskId, task, con
   const hasCanonicalContract = await hasValidatedContractHistory(target, packageRoot, effectiveTaskId);
   if (target && packageRoot && effectiveTaskId && !hasCanonicalContract) {
     await ensureSemanticDecision({
-      target, packageRoot, taskId: effectiveTaskId, provider: semanticProvider,
+      target, packageRoot, taskId: effectiveTaskId, provider: semanticProvider, optional: true,
       request: {
         decisionKind: "CONTRACT_APPLICABILITY", questionSetId: "contract-v1",
         state: { source: preset ? "preset" : "contract-file", preset: preset ?? null },

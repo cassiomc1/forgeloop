@@ -1,5 +1,6 @@
 import { projectModelRoute } from "../core/model-router/router.js";
 import { resolveRequiredSemanticDecision } from "../core/decision/resolver.js";
+import { resolveOptionalAwareDecision } from "../core/decision/service.js";
 import { readCurrentDecisionBindings } from "../core/decision/task-bindings.js";
 import { withProjectReadSnapshot } from "../storage/project-read-snapshot.js";
 
@@ -13,10 +14,10 @@ async function projectSnapshotModelRoute({ target, packageRoot, taskId, decision
     const bindings = await readCurrentDecisionBindings(target, packageRoot, taskId);
     // Decision stateFingerprint includes semantic inputs; this reader proves the lifecycle via taskStateFingerprint.
     delete bindings.stateFingerprint;
-    const decision = await resolveRequiredSemanticDecision({
+    const decision = await resolveOptionalAwareDecision({ target, packageRoot }, () => resolveRequiredSemanticDecision({
       target, packageRoot, taskId, decisionId, decisionKind: "MODEL_ROUTE", currentBindings: bindings,
-    });
-    semanticRecommendation = decision.decision;
+    }));
+    if (decision) semanticRecommendation = decision.decision;
   }
   return projectModelRoute({
     input: {
