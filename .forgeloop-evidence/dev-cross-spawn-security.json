@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "dev-cross-spawn-security",
+  "forgeloopVersion": "2.6.1",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:dev-cross-spawn-security\",\n      \"digest\": {\n        \"sha256\": \"8e1272b55b0696b1bbd64df13f6b7d4b406268793df55ad2084be16d285fc6ad\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"dev-cross-spawn-security\",\n      \"verificationCycle\": 4\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"dfa2eb8b71bf7559d059728ec196511df7213ba8cc1cc88e8764fd500ebd1db6\",\n      \"contentDigest\": \"8e1272b55b0696b1bbd64df13f6b7d4b406268793df55ad2084be16d285fc6ad\",\n      \"coveredPaths\": [\n        \"integrations/mcp/package-lock.json\",\n        \"package-lock.json\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"9b93a4c7e4a40379e4ee87736f5e89d5053ab6faee428644bdebf726cd049ccd\",\n      \"routeFingerprint\": \"59529069656397275b284546aa8e576f332aaa87b3fe858a7fab95f7f491cdb6\",\n      \"stateFingerprint\": \"a27ca098a02e39579e6803ce8705d5cfc72000b6dddadfecef39a32681b67250\",\n      \"receiptFingerprint\": \"e753182ea0ccbbe19106d44089348e475f7a16ce818b74eefd0b8e11341dd16f\",\n      \"ledgerSeq\": 117,\n      \"ledgerHash\": \"21844e5ea1e5324786e5630b72c1bd4f42c00f120e262a5482c5311696a5778b\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"development-audits\",\n          \"requirement\": \"security-validation\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"5d507085f6ce3aeef077a9c98339f11fc38b789592619f36235002bbe7d2410f\"\n        },\n        {\n          \"id\": \"patched-toolchain\",\n          \"requirement\": \"patched-toolchain\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"5c43b3e81c22e3166e9cd3781a7003e2b74614ad7178dba8f0709c1ca70649e8\"\n        },\n        {\n          \"id\": \"prepush-diagnostic\",\n          \"requirement\": \"verify-prepush\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"e724a3bc3177e505f6b8017dbe92fee1699f91c2407a5ec001494b8e0830311d\"\n        },\n        {\n          \"id\": \"runtime-audit\",\n          \"requirement\": \"security-validation\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"2b46b1364dc17fd2735b5aa427102ef358ab1552e181c04c7a9b0914ffb62ee5\"\n        },\n        {\n          \"id\": \"scoped-review\",\n          \"requirement\": \"product-completeness\",\n          \"status\": \"passed\",\n          \"provenance\": \"UNKNOWN\",\n          \"exitCode\": null,\n          \"argvDigest\": null\n        },\n        {\n          \"id\": \"scoped-security-review\",\n          \"requirement\": \"patched-toolchain\",\n          \"status\": \"passed\",\n          \"provenance\": \"MANUAL_OBSERVATION\",\n          \"exitCode\": null,\n          \"argvDigest\": null\n        },\n        {\n          \"id\": \"toolchain-fast\",\n          \"requirement\": \"tests\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"5730e2a87ecd718b046cc9bd54056300f5712eb2ea3f77adc925f53c26b76226\"\n        },\n        {\n          \"id\": \"verify-prepush\",\n          \"requirement\": \"verify-prepush\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"e724a3bc3177e505f6b8017dbe92fee1699f91c2407a5ec001494b8e0830311d\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "dev-cross-spawn-security",
+    "verificationCycle": 4,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "17847ea45414f601edf9ddac3c619c8d6b340afc",
+      "observedRevision": "17847ea45414f601edf9ddac3c619c8d6b340afc",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "fix/dev-cross-spawn-security",
+        "head": "17847ea45414f601edf9ddac3c619c8d6b340afc"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "9b93a4c7e4a40379e4ee87736f5e89d5053ab6faee428644bdebf726cd049ccd",
+      "routeFingerprint": "59529069656397275b284546aa8e576f332aaa87b3fe858a7fab95f7f491cdb6",
+      "stateFingerprint": "a27ca098a02e39579e6803ce8705d5cfc72000b6dddadfecef39a32681b67250",
+      "receiptFingerprint": "e753182ea0ccbbe19106d44089348e475f7a16ce818b74eefd0b8e11341dd16f",
+      "ledgerSeq": 117,
+      "ledgerHash": "21844e5ea1e5324786e5630b72c1bd4f42c00f120e262a5482c5311696a5778b"
+    },
+    "entries": [
+      {
+        "path": "integrations/mcp/package-lock.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "66848e10292689f463d0b19e57d83bbf30fc451829407f5b3408ea68d660eb32",
+        "providerContentId": "8121d7cb82ef98b7e118adf178239cbc07bc97fc",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      },
+      {
+        "path": "package-lock.json",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "49e4f81f0278c85ce944f91fbf369f709be20ead632a52699e8efe41ac50d918",
+        "providerContentId": "23de82fc00f0110367365c0f5f91c37ff478d1fb",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "8e1272b55b0696b1bbd64df13f6b7d4b406268793df55ad2084be16d285fc6ad"
+  },
+  "manifestFingerprint": "dfa2eb8b71bf7559d059728ec196511df7213ba8cc1cc88e8764fd500ebd1db6",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Resolve both critical GHSA-ghv9-86vm-4v8m development-toolchain alerts by updating compatible transitive cross-spawn locks to a patched 7.x version, separately from the validated runtime release.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "development-audits",
+        "requirement": "security-validation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "patched-toolchain",
+        "requirement": "patched-toolchain",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "prepush-diagnostic",
+        "requirement": "verify-prepush",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "runtime-audit",
+        "requirement": "security-validation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "scoped-review",
+        "requirement": "product-completeness",
+        "status": "passed",
+        "exitCode": null
+      },
+      {
+        "id": "scoped-security-review",
+        "requirement": "patched-toolchain",
+        "status": "passed",
+        "exitCode": null
+      },
+      {
+        "id": "toolchain-fast",
+        "requirement": "tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "verify-prepush",
+        "requirement": "verify-prepush",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T19:16:11.691Z",
+    "completedAt": "2026-12-01T21:09:59.017Z",
+    "durationMs": 6827326,
+    "phaseDurationsMs": {
+      "planning": 39020,
+      "executing": 76191,
+      "verifying": 2920941,
+      "reviewing": 3791174
+    },
+    "verificationCycles": 4,
+    "diagnoses": 3,
+    "checksPassed": 8,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "6fd61e4b558796d1045b5489265a8694980e374b16d3388b9c157c2aef501f2c"
+}
