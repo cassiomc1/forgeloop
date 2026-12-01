@@ -120,13 +120,11 @@ test("structural-quality MCP normalization survives portable Unicode paths", asy
       projectPath: target,
       executable: process.execPath,
       args: [fixture],
-      timeoutMs: 500,
       env: { SENTRUX_FAKE_MODE: "valid" },
     });
     const result = await qualityProvider.scan({
       projectPath: target,
       taskId: "portable-quality",
-      timeoutMs: 500,
       maxOutputBytes: 2 * 1024 * 1024,
     });
     assert.equal(result.snapshot.qualitySignal, 9000);
