@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "forgeloop-evidence-bundle",
+  "taskId": "docs-optout-config",
+  "forgeloopVersion": "2.6.0",
+  "statement": {
+    "text": "{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"forgeloop-task:docs-optout-config\",\n      \"digest\": {\n        \"sha256\": \"52d9eb8ac664621dde97622ffeb538202a94c1bb0455ffb340147eeeba572d31\"\n      }\n    }\n  ],\n  \"predicateType\": \"https://forgeloop.dev/attestation/v1\",\n  \"predicate\": {\n    \"schemaVersion\": 2,\n    \"protocol\": {\n      \"name\": \"ForgeLoop\",\n      \"protocolVersion\": 1\n    },\n    \"task\": {\n      \"taskId\": \"docs-optout-config\",\n      \"verificationCycle\": 2\n    },\n    \"content\": {\n      \"manifestFingerprint\": \"0955b4005271d61c54d15e081ac3c17a5060c82d808c4a26e1c3aa31a4038fc4\",\n      \"contentDigest\": \"52d9eb8ac664621dde97622ffeb538202a94c1bb0455ffb340147eeeba572d31\",\n      \"coveredPaths\": [\n        \"docs/CLI_REFERENCE.md\"\n      ]\n    },\n    \"evidence\": {\n      \"contractFingerprint\": \"e23feb27ade6a61117967b2340eccfc6770845e73939ac3791978ca3c113206a\",\n      \"routeFingerprint\": \"5d4636b46d76cedeb2c2ac932f59f8a1f908bff1c9ea9941dc02d6a87e195e35\",\n      \"stateFingerprint\": \"7ad4b230a21dbfc075f5d91e87d9fb287d780d9d3ac81199292c960ec72ecdd7\",\n      \"receiptFingerprint\": \"e83723be5c59d5f5877bed4f937cdbe6d90b8284fd1911acf096c499be6e3113\",\n      \"ledgerSeq\": 52,\n      \"ledgerHash\": \"862e5e44dc73802dff2f7bb4eb328dd28a1f9ca82b4a14c8279805a8c25ba3e2\"\n    },\n    \"verification\": {\n      \"completion\": \"VALID\",\n      \"audit\": \"VALID\",\n      \"checks\": [\n        {\n          \"id\": \"copy-paste-works\",\n          \"requirement\": \"copy-paste-works\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"6e07cdaa7c6517f958855353599f05705d60423dce5e93d47fef1477ca0ed7e0\"\n        },\n        {\n          \"id\": \"docs-check\",\n          \"requirement\": \"docs-check\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"90feade86f0fe5eeb934e3ec3eefe02bc9660d41d14310d2c80be18ca5254976\"\n        },\n        {\n          \"id\": \"example-valid\",\n          \"requirement\": \"example-valid\",\n          \"status\": \"passed\",\n          \"provenance\": \"FORGELOOP_EXECUTED\",\n          \"exitCode\": 0,\n          \"argvDigest\": \"6e07cdaa7c6517f958855353599f05705d60423dce5e93d47fef1477ca0ed7e0\"\n        }\n      ]\n    }\n  }\n}\n"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "protocolVersion": 1,
+    "taskId": "docs-optout-config",
+    "verificationCycle": 2,
+    "capture": {
+      "mode": "WORKTREE",
+      "revisionProvider": "git",
+      "baseRevision": "5a85aca5a2f3eb05092e9226d0e6c305cae3418c",
+      "observedRevision": "5a85aca5a2f3eb05092e9226d0e6c305cae3418c",
+      "providerMetadata": {
+        "objectFormat": "sha1",
+        "remote": "https://github.com/cassiomc1/forgeloop.git",
+        "branch": "claude/docs-optout-config",
+        "head": "5a85aca5a2f3eb05092e9226d0e6c305cae3418c"
+      }
+    },
+    "bindings": {
+      "contractFingerprint": "e23feb27ade6a61117967b2340eccfc6770845e73939ac3791978ca3c113206a",
+      "routeFingerprint": "5d4636b46d76cedeb2c2ac932f59f8a1f908bff1c9ea9941dc02d6a87e195e35",
+      "stateFingerprint": "7ad4b230a21dbfc075f5d91e87d9fb287d780d9d3ac81199292c960ec72ecdd7",
+      "receiptFingerprint": "e83723be5c59d5f5877bed4f937cdbe6d90b8284fd1911acf096c499be6e3113",
+      "ledgerSeq": 52,
+      "ledgerHash": "862e5e44dc73802dff2f7bb4eb328dd28a1f9ca82b4a14c8279805a8c25ba3e2"
+    },
+    "entries": [
+      {
+        "path": "docs/CLI_REFERENCE.md",
+        "operation": "MODIFIED",
+        "kind": "FILE",
+        "sha256": "102d95d00d57365df8b796b7ce73672f0eaab15d6fd78b8c6b91ad5e007b012e",
+        "providerContentId": "299c1cab61c6e6a8a8844f4ef3ca988c375b78c5",
+        "providerMetadata": {
+          "score": null,
+          "objectFormat": "sha1"
+        }
+      }
+    ],
+    "contentDigest": "52d9eb8ac664621dde97622ffeb538202a94c1bb0455ffb340147eeeba572d31"
+  },
+  "manifestFingerprint": "0955b4005271d61c54d15e081ac3c17a5060c82d808c4a26e1c3aa31a4038fc4",
+  "signature": null,
+  "summary": {
+    "bound": false,
+    "note": "Informational projection of the contract and receipt; only the statement and manifest are cryptographically bound.",
+    "objective": "Make the opt-out config example in CLI_REFERENCE a complete, valid .forgeloop/config.json, since forgeloop init does not create that file and a partial file is rejected.",
+    "successCriteria": [
+      "[object Object]"
+    ],
+    "checks": [
+      {
+        "id": "copy-paste-works",
+        "requirement": "copy-paste-works",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "docs-check",
+        "requirement": "docs-check",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "example-valid",
+        "requirement": "example-valid",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ]
+  },
+  "metrics": {
+    "bound": false,
+    "receivedAt": "2026-12-01T17:34:29.949Z",
+    "completedAt": "2026-12-01T17:36:14.047Z",
+    "durationMs": 104098,
+    "phaseDurationsMs": {
+      "planning": 18584,
+      "executing": 10512,
+      "verifying": 74427,
+      "reviewing": 575
+    },
+    "verificationCycles": 2,
+    "diagnoses": 1,
+    "checksPassed": 3,
+    "checksFailed": 0
+  },
+  "redactions": [
+    "absolute-paths",
+    "command-argv",
+    "command-output",
+    "environment",
+    "ledger-events"
+  ],
+  "digest": "174a88f6444e1f9ccfe91875067198a9bbca41906e0b310927fc51de12c3cfb5"
+}
