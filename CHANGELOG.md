@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6.1 - 2026-12-01
+
+- Decision engine: cached semantic decisions use the configured policy's
+  fingerprint exclusively. Caller-supplied metadata can no longer preserve
+  stale advice after `decisionEngine.required` or `requestTimeoutMs` changes.
+  Unchanged policies and refreshed decisions still reuse valid caches.
+- Release: `benchmarks/storage-sqlite/stable-2.6.1-writer-review.json.gz` binds
+  the patch source to a delta review against 2.6.0. No filesystem binding or
+  operational writer boundary changes; no migration or dependency update is
+  required. The historical evidence budget admits this one required review.
+
 ## 2.6.0 - 2026-12-01
 
 - Release: `benchmarks/storage-sqlite/stable-2.6.0-writer-review.json.gz` binds the

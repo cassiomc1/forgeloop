@@ -4,6 +4,35 @@ This is the current release checklist for the PolyForm Noncommercial-licensed
 `@cassiomc1/forgeloop` package. It is a preparation and verification checklist;
 it does not authorize publication.
 
+## Stable 2.6.1 candidate — 2026-12-01
+
+`2.6.1` is a patch release of the core package.
+
+- **Decision cache:** configured policy fingerprints are authoritative. A
+  stale caller fingerprint cannot reuse advice after the required-engine
+  setting or request timeout changes; valid cache reuse is preserved.
+- **Storage:** the delta review against 2.6.0 binds all runtime modules and
+  confirms unchanged filesystem bindings and the SQLite writer boundary.
+- **Compatibility:** no API, dependency or data migration changes. The
+  unchanged MCP and independent verifier packages retain their versions.
+
+Its runtime change is bound by
+[`stable-2.6.1-writer-review.json.gz`](../benchmarks/storage-sqlite/stable-2.6.1-writer-review.json.gz).
+The source review does not certify fresh platform, performance or registry
+publication results.
+
+Run `npm run verify:prepush` and stable channel admission before opening the
+release PR. Publish from the merged `v2.6.1` tag with `npm-publish.yml`
+(`confirm: PUBLISH PUBLIC PACKAGE`, dist-tag `latest`), then verify:
+
+```bash
+npm view @cassiomc1/forgeloop version dist-tags --json
+npm run release:identity -- --version 2.6.1 --release-commit <release-tag-commit>
+```
+
+The documentation-site workflow builds the merged documentation into the
+existing `docs-site` branch for docs.page.
+
 ## Stable 2.6.0 candidate — 2026-12-01
 
 `2.6.0` is a minor release of the core package.
